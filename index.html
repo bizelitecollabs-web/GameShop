@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GameShop - Free Fire MAX Top Up</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar" aria-label="Site header">
+        <a class="brand" href="#" aria-label="GameShop home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              <path d="M7 10 12.5 4h7L25 10 16 28 7 10Z" fill="currentColor"/>
+              <path d="M7 10h18M12.5 4 16 28M19.5 4 16 28" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>
+            <strong>GameShop</strong>
+            <small>Digital top-up store</small>
+          </span>
+        </a>
+
+        <span class="status-pill">
+          <span aria-hidden="true"></span>
+          Fast orders
+        </span>
+      </header>
+
+      <main class="checkout-layout">
+        <section class="content-flow" aria-label="Top up details">
+          <section class="hero-band">
+            <div class="hero-copy">
+              <p class="eyebrow">Game credits</p>
+              <h1>Free Fire MAX Diamonds</h1>
+              <p>Buy diamonds and memberships at upto 50% discount with simple UPI payment.</p>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="player-title">
+            <div class="section-heading">
+              <p class="step">1</p>
+              <div>
+                <p class="eyebrow">Player details</p>
+                <h2 id="player-title">Player information</h2>
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Player UID</span>
+                <input id="playerUid" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter Free Fire UID" maxlength="12">
+              </label>
+              <label class="field">
+                <span>Region</span>
+                <input id="region" type="text" value="India" readonly>
+              </label>
+              <label class="field">
+                <span>Mobile number</span>
+                <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Optional">
+              </label>
+            </div>
+          </section>
+
+          <section class="package-area" id="packages" aria-labelledby="packages-title">
+            <div class="package-head">
+              <div class="section-heading">
+                <p class="step">2</p>
+                <div>
+                  <p class="eyebrow">Products</p>
+                  <h2 id="packages-title">Select package</h2>
+                </div>
+              </div>
+
+              <div class="package-tabs" id="packageTabs" aria-label="Pack type">
+                <button class="active" type="button" data-category="diamonds">Diamonds</button>
+                <button type="button" data-category="membership">Memberships</button>
+              </div>
+            </div>
+
+            <div class="package-grid" id="packageGrid"></div>
+          </section>
+        </section>
+
+        <aside class="checkout-panel" id="checkout" aria-labelledby="checkout-title">
+          <div class="checkout-sticky">
+            <div class="section-heading compact">
+              <p class="step">3</p>
+              <div>
+                <p class="eyebrow">Order summary</p>
+                <h2 id="checkout-title">Checkout</h2>
+              </div>
+            </div>
+
+            <div class="selected-pack">
+              <span class="gem-orbit" id="summaryIcon" aria-hidden="true"></span>
+              <div class="order-details">
+                <div>
+                  <span>Selected package</span>
+                  <strong id="summaryPack">310 Diamonds</strong>
+                </div>
+                <div>
+                  <span>Player UID</span>
+                  <strong id="summaryUid">Enter UID</strong>
+                </div>
+                <div>
+                  <span>Payment mode</span>
+                  <strong>UPI</strong>
+                </div>
+              </div>
+            </div>
+
+            <dl class="price-list">
+              <div>
+                <dt>MRP</dt>
+                <dd id="summaryMrp"><span class="currency-code">&#8377;</span> 249</dd>
+              </div>
+              <div>
+                <dt>Discount</dt>
+                <dd id="summaryDiscount">-<span class="currency-code">&#8377;</span> 50</dd>
+              </div>
+              <div>
+                <dt>Service fee</dt>
+                <dd><span class="currency-code">&#8377;</span> 0</dd>
+              </div>
+              <div class="total">
+                <dt>Total</dt>
+                <dd id="summaryTotal"><span class="currency-code">&#8377;</span> 199</dd>
+              </div>
+            </dl>
+
+            <div class="upi-panel" aria-label="UPI payment method">
+              <div class="upi-header">
+                <span class="upi-logo">UPI</span>
+              </div>
+              <button class="pay-button" id="payButton" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span id="payLabel">Pay <span class="currency-code">&#8377;</span> 199</span>
+              </button>
+              <p class="form-error" id="formError" role="alert"></p>
+            </div>
+
+            <p class="verify-note">Orders are reviewed before delivery.</p>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="paymentModal" aria-hidden="true">
+      <section class="payment-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="icon-button" id="closeModal" type="button" aria-label="Close payment status">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="loader-ring" aria-hidden="true"></div>
+        <p class="eyebrow">Payment</p>
+        <h2 id="modalTitle">Waiting for payment</h2>
+        <p id="modalCopy">Complete this order in your UPI app.</p>
+        <div class="payment-details" aria-label="Payment details">
+          <div>
+            <span>Order ID</span>
+            <strong id="modalOrderId">-</strong>
+          </div>
+          <div>
+            <span>Amount</span>
+            <strong id="modalAmount"><span class="currency-code">&#8377;</span> 199</strong>
+          </div>
+          <div>
+            <span>Payment mode</span>
+            <strong>UPI</strong>
+          </div>
+        </div>
+        <a class="secondary-action" id="openUpiLink" href="#">Pay <span class="currency-code">&#8377;</span> 199 now</a>
+        <button class="ghost-action" id="simulatePaid" type="button" hidden>Payment submitted</button>
+      </section>
+    </div>
+
+    <div class="status-pop" id="pendingPopup" role="status" aria-live="polite" aria-hidden="true">
+      <span class="status-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 6v6l4 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <div>
+        <strong>Order under review</strong>
+        <small id="pendingText">Delivery starts after payment verification.</small>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
